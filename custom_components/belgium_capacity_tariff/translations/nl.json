@@ -1,0 +1,66 @@
+{
+  "entity": {
+    "number": {
+      "summer": {
+        "name": "Zomerminimum"
+      },
+      "winter": {
+        "name": "Wintermaximum"
+      }
+    },
+    "sensor": {
+      "grid_maximum_power": {
+        "name": "Maximaal netvermogen"
+      },
+      "monthly_target": {
+        "name": "Maanddoel"
+      },
+      "annual_average": {
+        "name": "Gepland jaargemiddelde"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "source": "Maandpiek van de meter",
+          "summer": "Zomerminimum",
+          "winter": "Wintermaximum",
+          "margin": "Veiligheidsmarge"
+        }
+      },
+      "preview": {
+        "title": "Jaarplan",
+        "description": "Jan {january} kW\n\nFeb {february} kW\n\nMrt {march} kW\n\nApr {april} kW\n\nMei {may} kW\n\nJun {june} kW\n\nJul {july} kW\n\nAug {august} kW\n\nSep {september} kW\n\nOkt {october} kW\n\nNov {november} kW\n\nDec {december} kW\n\nGepland jaargemiddelde {average} kW"
+      }
+    },
+    "error": {
+      "unit": "Kies een sensor in W of kW.",
+      "order": "Het zomerminimum mag het wintermaximum niet overschrijden."
+    },
+    "abort": {
+      "single_instance_allowed": "Al ingesteld."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "source": "Maandpiek van de meter",
+          "summer": "Zomerminimum",
+          "winter": "Wintermaximum",
+          "margin": "Veiligheidsmarge"
+        }
+      },
+      "preview": {
+        "title": "Jaarplan",
+        "description": "Jan {january} kW\n\nFeb {february} kW\n\nMrt {march} kW\n\nApr {april} kW\n\nMei {may} kW\n\nJun {june} kW\n\nJul {july} kW\n\nAug {august} kW\n\nSep {september} kW\n\nOkt {october} kW\n\nNov {november} kW\n\nDec {december} kW\n\nGepland jaargemiddelde {average} kW"
+      }
+    },
+    "error": {
+      "unit": "Kies een sensor in W of kW.",
+      "order": "Het zomerminimum mag het wintermaximum niet overschrijden."
+    }
+  }
+}

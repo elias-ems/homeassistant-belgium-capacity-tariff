@@ -1,0 +1,12 @@
+{
+  "domain": "belgium_capacity_tariff",
+  "name": "Belgium Capacity Tariff",
+  "codeowners": ["@eliaslecomte"],
+  "config_flow": true,
+  "documentation": "https://github.com/elias-ems/homeassistant-belgium-capacity-tariff",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/elias-ems/homeassistant-belgium-capacity-tariff/issues",
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

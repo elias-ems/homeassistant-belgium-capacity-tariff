@@ -1,0 +1,66 @@
+{
+  "entity": {
+    "number": {
+      "summer": {
+        "name": "Summer minimum"
+      },
+      "winter": {
+        "name": "Winter maximum"
+      }
+    },
+    "sensor": {
+      "grid_maximum_power": {
+        "name": "Grid maximum power"
+      },
+      "monthly_target": {
+        "name": "Monthly target"
+      },
+      "annual_average": {
+        "name": "Planned annual average"
+      }
+    }
+  },
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "source": "Monthly peak sensor",
+          "summer": "Summer minimum",
+          "winter": "Winter maximum",
+          "margin": "Safety margin"
+        }
+      },
+      "preview": {
+        "title": "Annual plan",
+        "description": "Jan {january} kW\n\nFeb {february} kW\n\nMar {march} kW\n\nApr {april} kW\n\nMay {may} kW\n\nJun {june} kW\n\nJul {july} kW\n\nAug {august} kW\n\nSep {september} kW\n\nOct {october} kW\n\nNov {november} kW\n\nDec {december} kW\n\nPlanned annual average {average} kW"
+      }
+    },
+    "error": {
+      "unit": "Select a sensor reporting W or kW.",
+      "order": "Summer minimum must not exceed winter maximum."
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "source": "Monthly peak sensor",
+          "summer": "Summer minimum",
+          "winter": "Winter maximum",
+          "margin": "Safety margin"
+        }
+      },
+      "preview": {
+        "title": "Annual plan",
+        "description": "Jan {january} kW\n\nFeb {february} kW\n\nMar {march} kW\n\nApr {april} kW\n\nMay {may} kW\n\nJun {june} kW\n\nJul {july} kW\n\nAug {august} kW\n\nSep {september} kW\n\nOct {october} kW\n\nNov {november} kW\n\nDec {december} kW\n\nPlanned annual average {average} kW"
+      }
+    },
+    "error": {
+      "unit": "Select a sensor reporting W or kW.",
+      "order": "Summer minimum must not exceed winter maximum."
+    }
+  }
+}
