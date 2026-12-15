@@ -13,5 +13,5 @@ def plan(summer, winter):
     )
 
 
-def limit(target, ceiling, peak, margin):
-    return min(ceiling, max(target, peak - margin))
+def limit(target, peak, margin):
+    return max(target, peak - margin)

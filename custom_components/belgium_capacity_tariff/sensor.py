@@ -95,4 +95,4 @@ class Power(TariffEntity, SensorEntity):
         if self.translation_key == "monthly_target":
             return target
         peak = peak_watts(self.hass.states.get(options["source"]), now)
-        return limit(target, round(options["winter"] * 1000), peak, options["margin"])
+        return limit(target, peak, options["margin"])

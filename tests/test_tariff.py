@@ -2,7 +2,7 @@ from homeassistant.util import dt
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
 from custom_components.belgium_capacity_tariff import DOMAIN
-from custom_components.belgium_capacity_tariff.calculator import plan
+from custom_components.belgium_capacity_tariff.calculator import limit, plan
 
 SOURCE = "sensor.monthly_peak"
 OPTIONS = {"source": SOURCE, "summer": 2.5, "winter": 5.6, "margin": 300}
@@ -26,6 +26,12 @@ def test_plan():
     )
     assert sum(targets) == 46200
     assert plan(4, 4) == (4000,) * 12
+
+
+def test_winter_peak_reuse():
+    december = plan(2.5, 5.6)[11]
+    assert limit(december, 5620, 250) == 5600
+    assert limit(december, 6500, 250) == 6250
 
 
 async def test_setup(hass, enable_custom_integrations, freezer):
@@ -55,7 +61,7 @@ async def test_setup(hass, enable_custom_integrations, freezer):
     assert state("monthly_target").attributes["monthly_targets"]["july"] == 2500
     assert float(state("annual_average").state) == 3.85
     for value, expected in [
-        ("9500", 5600),
+        ("9500", 9200),
         ("unknown", 2500),
         ("unavailable", 2500),
         ("0", 2500),
