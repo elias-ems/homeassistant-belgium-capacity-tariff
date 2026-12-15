@@ -41,8 +41,8 @@ async def test_setup(hass, enable_custom_integrations, freezer):
     result = await flow.async_configure(fid, {**OPTIONS, "summer": 6})
     assert result["errors"] == {"base": "order"}
     result = await flow.async_configure(fid, OPTIONS)
-    assert result["description_placeholders"]["average"] == "3.85"
-    entry = (await flow.async_configure(fid, {}))["result"]
+    assert result["type"] == "create_entry"
+    entry = result["result"]
     await hass.async_block_till_done()
 
     def state(key):
@@ -83,8 +83,8 @@ async def test_setup(hass, enable_custom_integrations, freezer):
     result = await options.async_init(entry.entry_id)
     fid = result["flow_id"]
     hass.states.async_set("sensor.other", "4600", {"unit_of_measurement": "W"})
-    await options.async_configure(fid, {**OPTIONS, "source": "sensor.other"})
-    await options.async_configure(fid, {})
+    result = await options.async_configure(fid, {**OPTIONS, "source": "sensor.other"})
+    assert result["type"] == "create_entry"
     await hass.async_block_till_done()
     assert grid() == 4300
     assert await hass.config_entries.async_unload(entry.entry_id)

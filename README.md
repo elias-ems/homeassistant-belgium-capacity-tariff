@@ -13,7 +13,7 @@ reported by a digital meter. The integration does not control appliances.
    **Belgium Capacity Tariff**.
 3. Select the P1 sensor for maximum demand **this month** in W or kW.
    Instantaneous power and current quarter-hour demand give incorrect results.
-4. Choose summer and winter limits and review the twelve monthly targets.
+4. Choose summer and winter limits, set the safety margin and save.
    Setting both sliders to the same value gives a fixed limit.
 
 The device exposes both sliders and three sensors. The monthly target includes

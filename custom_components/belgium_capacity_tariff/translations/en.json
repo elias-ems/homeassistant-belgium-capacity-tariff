@@ -29,10 +29,6 @@
           "winter": "Winter maximum",
           "margin": "Safety margin"
         }
-      },
-      "preview": {
-        "title": "Annual plan",
-        "description": "Jan {january} kW\n\nFeb {february} kW\n\nMar {march} kW\n\nApr {april} kW\n\nMay {may} kW\n\nJun {june} kW\n\nJul {july} kW\n\nAug {august} kW\n\nSep {september} kW\n\nOct {october} kW\n\nNov {november} kW\n\nDec {december} kW\n\nPlanned annual average {average} kW"
       }
     },
     "error": {
@@ -52,10 +48,6 @@
           "winter": "Winter maximum",
           "margin": "Safety margin"
         }
-      },
-      "preview": {
-        "title": "Annual plan",
-        "description": "Jan {january} kW\n\nFeb {february} kW\n\nMar {march} kW\n\nApr {april} kW\n\nMay {may} kW\n\nJun {june} kW\n\nJul {july} kW\n\nAug {august} kW\n\nSep {september} kW\n\nOct {october} kW\n\nNov {november} kW\n\nDec {december} kW\n\nPlanned annual average {average} kW"
       }
     },
     "error": {

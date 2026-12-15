@@ -1,4 +1,4 @@
-"""Select a meter and preview the year before saving."""
+"""Configure the meter and seasonal limits."""
 
 import voluptuous as vol
 from homeassistant import config_entries
@@ -12,7 +12,6 @@ from homeassistant.helpers.selector import (
 )
 
 from . import DOMAIN
-from .calculator import MONTHS, plan
 
 
 def slider(low, high, step, unit):
@@ -42,13 +41,17 @@ class Settings:
             elif user_input["summer"] > user_input["winter"]:
                 errors["base"] = "order"
             else:
-                self.pending = {
+                options = {
                     **user_input,
                     "summer": round(user_input["summer"], 1),
                     "winter": round(user_input["winter"], 1),
                     "margin": int(user_input["margin"]),
                 }
-                return await self.async_step_preview()
+                if step == "init":
+                    return self.async_create_entry(title="", data=options)
+                return self.async_create_entry(
+                    title="Belgium Capacity Tariff", data={}, options=options
+                )
         schema = vol.Schema(
             {
                 vol.Required("source"): EntitySelector(
@@ -63,26 +66,6 @@ class Settings:
             step_id=step,
             data_schema=self.add_suggested_values_to_schema(schema, defaults),
             errors=errors,
-            last_step=False,
-        )
-
-    async def async_step_preview(self, user_input=None):
-        if user_input is not None:
-            if isinstance(self, config_entries.OptionsFlow):
-                return self.async_create_entry(title="", data=self.pending)
-            return self.async_create_entry(
-                title="Belgium Capacity Tariff", data={}, options=self.pending
-            )
-        targets = plan(self.pending["summer"], self.pending["winter"])
-        values = {
-            key: f"{value / 1000:.1f}"
-            for key, value in zip(MONTHS, targets, strict=True)
-        }
-        values["average"] = f"{sum(targets) / 12000:.2f}"
-        return self.async_show_form(
-            step_id="preview",
-            data_schema=vol.Schema({}),
-            description_placeholders=values,
             last_step=True,
         )
 
