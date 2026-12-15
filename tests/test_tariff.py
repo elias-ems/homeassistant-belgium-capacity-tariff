@@ -1,3 +1,4 @@
+from homeassistant.loader import async_get_integration_descriptions
 from homeassistant.util import dt
 from pytest_homeassistant_custom_component.common import async_fire_time_changed
 
@@ -94,3 +95,11 @@ async def test_setup(hass, enable_custom_integrations, freezer):
     await hass.async_block_till_done()
     assert grid() == 4300
     assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_integration_discovery(hass, enable_custom_integrations):
+    catalog = (await async_get_integration_descriptions(hass))["custom"]
+    assert DOMAIN not in catalog["helper"]
+    service = catalog["integration"][DOMAIN]
+    assert service["integration_type"] == "service"
+    assert service["config_flow"]
